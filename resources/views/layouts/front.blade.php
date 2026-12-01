@@ -293,6 +293,15 @@
         {!! $gtm->head !!}
     @endif
 
+    {{-- Google tag (gtag.js), site-wide. Added to the layout head so it
+         loads on every page that extends layouts/front.blade.php. --}}
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-LS4J2757SW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
 </head>
 <!-- Header End -->
 @php
