@@ -203,7 +203,7 @@
             'label' => 'Lux Decor',
             'icon'  => '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 18v-5a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5z"/><path d="M5 18v2M19 18v2"/>',
             'title' => 'Customised from the inside out',
-            'text'  => 'Every Everest is built on a hot-dipped galvanised chassis and wrapped in checker-plate armour. It’s why we back our vans with a 3-year structural warranty and a 2-year manufacturer's warranty. We build them to last for decades of big laps, not just one.',
+            'text'  => 'Every Everest is built on a hot-dipped galvanised chassis and wrapped in checker-plate armour. It’s why we back our vans with a 3-year structural warranty and a 2-year manufacturer’s warranty. We build them to last for decades of big laps, not just one.',
             'image' => 'assets/abreco/images/newonce/lux.webp',
         ],
         [
