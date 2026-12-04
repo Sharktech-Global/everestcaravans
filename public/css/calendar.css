@@ -1,0 +1,214 @@
+/* ==========================================================
+   Everest Caravans — Booking calendar page
+   Markup: resources/views/calendar.blade.php
+
+   A single centred card holding the GoHighLevel booking widget, on the
+   same soft brand wash the Factory Visit and Tribe sections open with,
+   so the page reads as part of the set rather than a bare embed.
+
+   The widget renders in a child frame, so none of these rules reach
+   inside it — GHL's own colours are set in the GoHighLevel calendar
+   settings. What this file styles is everything around the frame: the
+   wash, the card, the heading block and the reassurance list.
+
+   Every rule is prefixed with .ev-cal so the legacy theme styles
+   (abreco-*) can't leak in, and so these can't leak out.
+   ========================================================== */
+
+.ev-cal {
+    --cal-ink: #0E1330;
+    --cal-brand: #283895;
+    --cal-gold: #D9AE55;
+    --cal-text: #555A6E;
+    --cal-line: #E3E5EE;
+    --cal-radius: 4px;
+    --cal-max: 1200px;        /* card is narrower than the text column reads */
+    /* Same contour watermark the Tribe section on the home page uses.
+       Path is relative to /css/, where this file lives. */
+    --cal-topo: url("../assets/images/about/topo.svg");
+    /* Site typography: Space Grotesk for headings, Poppins for body.
+       Both already load above this section on the page. */
+    --cal-display: var(--ev-display);
+    --cal-font: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+
+    display: block;
+    position: relative;
+    isolation: isolate;       /* keeps the decoration behind this section only */
+    /* The topo marks bleed past the edges and have to be clipped -- but it
+       MUST be `clip`, not `hidden`.
+
+       `overflow: hidden` makes this section a scroll container. GHL's
+       form_embed.js calls scrollIntoView() on the booking frame every time
+       the calendar moves to the next step, and the browser then scrolls
+       EVERY scrollable ancestor, not just the window. With `hidden` this
+       section scrolled its own contents up by 184px, dragging the eyebrow,
+       heading and intro up behind its top edge and under the banner.
+
+       `clip` clips exactly the same way but never becomes a scroll
+       container, so there is nothing for scrollIntoView to move.
+       Measured 2026-12-04: hidden -> section scrollTop 184, heading at
+       -84px; clip -> scrollTop 0, heading stays put.
+
+       The `hidden` below is the fallback for Safari < 16, which does not
+       know `clip` and drops that line. */
+    overflow: hidden;
+    overflow: clip;
+    padding: 100px 0;
+    /* The header turns position:fixed on scroll (.abreco-sticky.sticky,
+       z-index 1010), so it covers the top of whatever a jump-scroll lands
+       on. form_embed.js scrolls this section into view each time the
+       calendar moves to the next step, so leave the bar's height clear. */
+    scroll-margin-top: calc(var(--ev-hdr-h, 88px) + 24px);
+    background:
+        radial-gradient(ellipse 55% 45% at 50% 0%, rgba(40, 56, 149, .07), rgba(40, 56, 149, 0) 70%),
+        #fff;
+    font-family: var(--cal-font);
+    color: var(--cal-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+.ev-cal *, .ev-cal *::before, .ev-cal *::after { box-sizing: border-box; }
+
+.ev-cal__inner {
+    width: 100%;
+    max-width: var(--cal-max);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- Background decoration ----------
+   Two contour marks, faded almost to nothing and masked so they dissolve
+   at the edges rather than ending on a hard circle. Behind everything and
+   click-through, so they can never catch a tap meant for the calendar. */
+.ev-cal .ev-cal__topo {
+    position: absolute;
+    z-index: -1;
+    width: 540px;
+    height: 540px;
+    background: var(--cal-topo) center / contain no-repeat;
+    opacity: .05;
+    -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
+            mask-image: radial-gradient(closest-side, #000 35%, transparent);
+    pointer-events: none;
+}
+.ev-cal .ev-cal__topo--top { top: -200px; right: -180px; }
+.ev-cal .ev-cal__topo--bottom {
+    bottom: -240px;
+    left: -220px;
+    width: 460px;
+    height: 460px;
+}
+
+/* ---------- Heading block ---------- */
+.ev-cal__head {
+    max-width: 680px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+/* Gold rule, then the label — the same eyebrow the home sections use */
+.ev-cal .ev-cal__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--cal-brand);
+}
+.ev-cal .ev-cal__eyebrow::before,
+.ev-cal .ev-cal__eyebrow::after {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: var(--cal-gold);
+}
+
+.ev-cal .ev-cal__title {
+    margin: 0 0 16px;
+    font-family: var(--cal-display);
+    font-size: clamp(28px, 3.4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.18;
+    color: var(--cal-ink);
+    text-transform: none;
+}
+
+.ev-cal .ev-cal__text {
+    margin: 0;
+    font-size: 16px;
+    color: var(--cal-text);
+}
+
+/* ---------- The widget card ----------
+   White plate with a hairline and a soft brand-tinted shadow, matching
+   the cards on the rest of the site. overflow:hidden clips the frame's
+   square corners to the card's radius. */
+.ev-cal__card {
+    position: relative;
+    /* Same clearance as the section: when the widget advances a step it
+       scrolls itself, not the section, into view. */
+    scroll-margin-top: calc(var(--ev-hdr-h, 88px) + 24px);
+    /* `clip` for the same reason as the section above -- this is also an
+       ancestor of the frame, so `hidden` would make it scrollable too. */
+    overflow: hidden;
+    overflow: clip;
+    border: 1px solid var(--cal-line);
+    border-radius: var(--cal-radius);
+    background: #fff;
+    box-shadow: 0 30px 60px -36px rgba(40, 56, 149, .35);
+}
+
+/* A thin brand bar across the top, so the card is not a plain rectangle */
+.ev-cal__card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cal-brand), var(--cal-gold));
+}
+
+/* The GoHighLevel booking frame.
+
+   The height here only covers the moment before form_embed.js completes
+   its resize handshake and sets the frame's real height inline — it is a
+   starting point, not the final size, which is why it is a min-height
+   rather than a fixed height. Without it the frame would open at the
+   browser default of 150px and the card would flash as a thin strip. */
+.ev-cal .ev-cal__embed {
+    display: block;
+    /* form_embed.js calls scrollIntoView on this frame, not on the card
+       around it, so the clearance has to be on the frame as well. */
+    scroll-margin-top: calc(var(--ev-hdr-h, 88px) + 24px);
+    width: 100%;
+    min-height: 720px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .ev-cal { padding: 76px 0; }
+    .ev-cal__head { margin-bottom: 36px; }
+}
+
+@media (max-width: 575.98px) {
+    .ev-cal { padding: 56px 0; }
+    .ev-cal__inner { padding: 0 16px; }
+    .ev-cal .ev-cal__eyebrow { font-size: 12px; letter-spacing: .14em; }
+    .ev-cal .ev-cal__eyebrow::before,
+    .ev-cal .ev-cal__eyebrow::after { width: 22px; }
+    .ev-cal .ev-cal__text { font-size: 15px; }
+    /* Taller start height: the calendar stacks its columns on a phone */
+    .ev-cal .ev-cal__embed { min-height: 860px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ev-cal .ev-cal__embed { transition: none; }
+}
