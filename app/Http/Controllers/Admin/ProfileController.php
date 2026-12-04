@@ -10,18 +10,18 @@ use Illuminate\Http\Request;
 class ProfileController extends Controller
 {
     public function show()
-{
-    $user = auth()->guard('admin')->user();
+    {
+        $user = auth()->guard('admin')->user();
 
-    $activities = Activity::query()
-        ->where('causer_type', $user->getMorphClass())
-        ->where('causer_id', (string) $user->getKey())
-        ->latest()
-        ->paginate(6)
-        ->onEachSide(1);
+        $activities = Activity::query()
+            ->where('causer_type', $user->getMorphClass())
+            ->where('causer_id', (string) $user->getKey())
+            ->latest()
+            ->paginate(6)
+            ->onEachSide(1);
 
-    return view('admin.profile.show', compact(['activities', 'user']));
-}
+        return view('admin.profile.show', compact(['activities', 'user']));
+    }
 
     public function store(Request $request)
     {

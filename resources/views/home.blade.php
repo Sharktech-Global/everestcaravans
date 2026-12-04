@@ -126,7 +126,16 @@
         </div>
     </section>
 
-
+    
+<section class="ev-decor" aria-labelledby="evDecorTitle">
+    <div class="ev-decor__inner" style="grid-template-columns: unset; text-align: center;">
+        <div class="ev-decor__main">
+            <p class="ev-decor__eyebrow" style="justify-content: center;">CUSTOMER FAVOURITES</p>
+            <h2 class="ev-decor__title" id="evDecorTitle" style="max-width: 100%;">Our Best-Selling Caravans</h2>
+        </div>
+    </div>
+    @include('partials.caravan-slider')
+</section>
 
     <!--====== abreco about Us ======-->
 {{--

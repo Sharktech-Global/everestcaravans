@@ -78,6 +78,10 @@
     <link rel="stylesheet" href="{{ asset('assets/abreco/css/responsive.css') }}?v={{ filemtime(public_path('assets/abreco/css/responsive.css')) }}">
 
     <link rel="stylesheet" href="{{ asset('assets/inttel/intlTelInput.css') }}" type="text/css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="{{ asset('css/caravan-slider.css') }}">
+    
     <style>
         :root {
             --main-bg-new-color: {{ @$settings->website_color ? @$settings->website_color : '#f15336' }};
@@ -985,6 +989,11 @@
     <script src="{{ asset('assets/abreco/js/lib/popper.min.js') }}"></script>
     <script src="{{ asset('assets/abreco/js/lib/plugins.min.js') }}"></script>
     <script src="{{ asset('assets/abreco/js/main.js') }}?v={{ filemtime(public_path('assets/abreco/js/main.js')) }}"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="{{ asset('js/caravan-slider.js') }}"></script>
+
 
     <script>
         var rightImageUrl = "{{ asset('assets/abreco/images/shapes/right.svg') }}";
