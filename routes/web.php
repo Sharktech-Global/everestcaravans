@@ -285,3 +285,13 @@ Route::post("/warrior", "WarriorLandingController@store")
 // Enquiry confirmation. Set this as the redirect URL on the GoHighLevel form.
 Route::get("/warrior/thank-you", "WarriorLandingController@thankYou")
     ->name("warrior-landing.thank-you");
+
+// Appointment booking. The calendar is a GoHighLevel booking widget embedded
+// in the view, so there is no POST route — appointments are kept in GoHighLevel.
+// Slug follows /book-a-factory-visit and /book-test-drive above.
+Route::get('/book-an-appointment', 'CalendarController@show')->name('calendar.show');
+
+// Earlier URLs for this page, kept as redirects so any link already handed
+// out still lands. ("calender" is a misspelling of calendar, not a variant.)
+Route::redirect('/calendar', '/book-an-appointment', 301);
+Route::redirect('/calender', '/book-an-appointment', 301);
