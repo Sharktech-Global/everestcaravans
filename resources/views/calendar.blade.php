@@ -25,7 +25,7 @@
         $cal = [
             'eyebrow' => 'Book a time',
             'title'   => 'Choose a time that works for you',
-            'text'    => 'Our team will confirm your appointment by email as soon as you book. If you cannot find a slot that suits, give us a call and we will make one work.d',
+            'text'    => 'Our team will confirm your appointment by email as soon as you book. If you cannot find a slot that suits, give us a call and we will make one work.',
 
             // GoHighLevel booking widget. The id must match the calendar in GHL.
             'widget'  => 'RhyL2afBMjTgJpcMKr4y',
