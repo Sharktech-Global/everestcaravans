@@ -135,7 +135,10 @@
     letter-spacing: -.01em;
     line-height: 1.18;
     color: var(--cal-ink);
-    text-transform: none;
+    /* First letter of every word, so the heading reads as a title. Done
+       here rather than in the copy so it holds if the text in the blade's
+       EDIT HERE block is reworded later. */
+    text-transform: capitalize;
 }
 
 .ev-cal .ev-cal__text {
